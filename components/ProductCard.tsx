@@ -12,7 +12,7 @@ export default function ProductCard({ id, name, price, discount_price, images }:
   return (
     <Link href={`/products/${id}`} className="group block">
       {/* Grey box until you add real images */}
-      <div className="aspect-[3/4] overflow-hidden bg-stone-200">
+<div className="aspect-[3/4] overflow-hidden rounded-xl bg-stone-200">
         {images[0] && (
           <img
             src={images[0]}

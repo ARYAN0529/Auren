@@ -1,26 +1,27 @@
 import Link from "next/link";
 
-export default function Footer() {
-  return (
-    <footer className="border-t border-gray-200 bg-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 md:flex-row">
+export default function Footer() { return ( <footer className="border-t border-black/5 bg-white"> <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 py-7 md:flex-row md:px-10">
 
-        <Link
-          href="/"
-          className="text-xl font-bold tracking-[0.25em]"
-        >
-          AUREN
-        </Link>
+    {/* Logo */}
+    <Link
+      href="/"
+      className="text-lg font-semibold tracking-[0.22em] text-black"
+    >
+      AUREN
+    </Link>
 
-        <p className="text-xs tracking-wide text-gray-500">
-          © 2026 AUREN. All rights reserved.
-        </p>
+    {/* Copyright */}
+    <p className="text-[10px] font-medium tracking-wider text-gray-400">
+      © 2026 AUREN. ALL RIGHTS RESERVED.
+    </p>
 
-        <p className="text-xs uppercase tracking-widest text-gray-400">
-          Designed for everyday living.
-        </p>
+    {/* Tagline */}
+    <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">
+      Designed for everyday living.
+    </p>
 
-      </div>
-    </footer>
-  );
-}
+  </div>
+</footer>
+
+
+); }

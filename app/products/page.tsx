@@ -36,7 +36,7 @@ export default function ProductsPage({ searchParams }: { searchParams: Params })
   return (
     <>
       {/* Wine band keeps the white navbar text readable */}
-      <div className="bg-wine pb-10 pt-28 text-center text-white">
+      <div className="bg-wine pb-6 pt-24 text-center text-white">
         <h1 className="font-serif text-4xl md:text-5xl">Shop</h1>
       </div>
 
