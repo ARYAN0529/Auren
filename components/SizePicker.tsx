@@ -1,12 +1,48 @@
 "use client";
 
 import { useState } from "react";
+import { useCart } from "@/lib/cartStore";
 
-type Variant = { id: string; size: string; stock: number };
+type Variant = {
+  id: string; // variant id (one row in product_variants)
+  size: string; // M, S, XL
+  stock: number;
+};
 
-export default function SizePicker({ variants }: { variants: Variant[] }) {
+// the product info the cart needs (sent from the server page)
+type Product = {
+  id: string;
+  name: string;
+  price: number; // final price, discount already applied
+  image: string;
+};
+
+export default function SizePicker({
+  variants,
+  product,
+}: {
+  variants: Variant[];
+  product: Product;
+}) {
   // Which size the customer clicked (null = none yet)
   const [selected, setSelected] = useState<string | null>(null);
+
+  // grab only addItem from the store, so this component doesn't re-render on every cart change
+  const addItem = useCart((s) => s.addItem);
+
+  function handleAdd() {
+    // find the full variant from the clicked id, we need its size label
+    const variant = variants.find((v) => v.id === selected);
+    if (!variant) return;
+
+    addItem({
+      productId: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      size: variant.size,
+    });
+  }
 
   return (
     <div className="mt-8">
@@ -29,9 +65,10 @@ export default function SizePicker({ variants }: { variants: Variant[] }) {
         ))}
       </div>
 
-      {/* Disabled until a size is picked. We wire it to the cart in the next step */}
+      {/* Disabled until a size is picked */}
       <button
         disabled={!selected}
+        onClick={handleAdd}
         className="mt-8 w-full bg-wine py-4 text-sm font-medium uppercase tracking-widest text-white transition hover:bg-wine/90 disabled:bg-gray-300"
       >
         {selected ? "Add to cart" : "Select a size"}

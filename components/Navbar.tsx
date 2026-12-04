@@ -1,13 +1,11 @@
-
 import Link from "next/link";
 import AuthButton from "@/components/AuthButton";
+import CartCount from "@/components/CartCount";
 
 const links = [
   { name: "New Arrivals", href: "/products?sort=new" },
   { name: "Men", href: "/products?category=men" },
   { name: "Women", href: "/products?category=women" },
-  { name: "Kids", href: "/products?category=kids" },
-  { name: "Sale", href: "/products?sale=true", red: true },
 ];
 
 export default function Navbar() {
@@ -28,11 +26,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className={`group relative text-xs font-medium uppercase tracking-wider transition-colors ${
-                link.red
-                  ? "text-red-600 hover:text-red-700"
-                  : "text-black/85 hover:text-black"
-              }`}
+              className="group relative text-xs font-medium uppercase tracking-wider text-black/85 transition-colors hover:text-black"
             >
               {link.name}
 
@@ -45,12 +39,7 @@ export default function Navbar() {
         {/* Right side */}
         <div className="ml-auto flex items-center gap-6 text-xs font-medium uppercase tracking-widest text-black md:ml-0">
           <AuthButton />
-          <Link
-            href="/cart"
-            className="text-black transition-colors hover:text-black/50"
-          >
-            Cart (0)
-          </Link>
+          <CartCount />
         </div>
       </nav>
     </header>
