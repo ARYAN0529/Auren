@@ -1,22 +1,29 @@
 import { Suspense } from "react";
+import { connection } from "next/server"; // marks a component as per-request
 import { createClient } from "@/lib/supabase/server";
 import ProductCard from "@/components/ProductCard";
 
-type Params = Promise<{ category?: string; sale?: string }>;
+// sort added: the navbar's "New Arrivals" link sends ?sort=new
+type Params = Promise<{ category?: string; sale?: string; sort?: string }>;
 
 // Fetches data, so it sits inside <Suspense> below
 async function ProductGrid({ searchParams }: { searchParams: Params }) {
-  const { category, sale } = await searchParams;
+  await connection(); // FIRST line: fixes the blocking-prerender-current-time error
+
+  const { category, sale, sort } = await searchParams;
   const supabase = await createClient();
 
   // !inner lets us filter by the category slug
   let query = supabase
     .from("products")
     .select("id,name,price,discount_price,images,categories!inner(slug)")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false }); // newest first
 
   if (category) query = query.eq("categories.slug", category);
   if (sale) query = query.not("discount_price", "is", null);
+
+  // New Arrivals = only the latest 12, no date math needed
+  if (sort === "new") query = query.limit(12);
 
   const { data: products, error } = await query;
 
@@ -36,7 +43,7 @@ export default function ProductsPage({ searchParams }: { searchParams: Params })
   return (
     <>
       {/* Wine band keeps the white navbar text readable */}
-      <div className="bg-wine pb-6 pt-24 text-center text-white">
+      <div className="border-b border-ink/8 bg-bg pb-6 pt-24 text-center text-ink">
         <h1 className="font-serif text-4xl md:text-5xl">Shop</h1>
       </div>
 

@@ -1,83 +1,112 @@
-"use client"; // needed because the tabs use useState (browser-only state)
+"use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
-type Item = { name: string; type: string; price: number; oldPrice?: number };
+type Item = {
+  id: string;
+  name: string;
+  type: string;
+  price: number;
+  discount_price?: number | null;
+  img: string;
+};
 
-// Mock data per tab. Later this comes from the product data (Step 2)
+// Exact names, prices and images from Supabase — women = FILE1–4, men = FILE5–7
 const data: Record<string, Item[]> = {
   Women: [
-    { name: "Wool Blend Coat", type: "Women's", price: 4999 },
-    { name: "Knit Cardigan", type: "Women's", price: 2499, oldPrice: 3299 },
-    { name: "High-Rise Jeans", type: "Women's", price: 1999 },
-    { name: "Satin Dress", type: "Women's", price: 3499 },
-    { name: "Puffer Jacket", type: "Women's", price: 3999, oldPrice: 5499 },
+    { id: "6e4cbaaa", name: "Round Neck Graphic Sweatshirt",         type: "Women's", price: 1199, img: "/products/FILE1.webp" },
+    { id: "4a7a4bf8", name: "Black Graphic Hoodie",                  type: "Women's", price: 1199, img: "/products/FILE2.webp" },
+    { id: "373d15dc", name: "Off-White Graphic Sweatshirt",          type: "Women's", price: 1200, img: "/products/FILE3.webp" },
+    { id: "e8aa3db8", name: "Graphic Hoodie",                        type: "Women's", price: 1999, img: "/products/FILE4.webp" },
   ],
   Men: [
-    { name: "Flannel Shirt", type: "Men's", price: 1799 },
-    { name: "Bomber Jacket", type: "Men's", price: 3999, oldPrice: 4999 },
-    { name: "Slim Chinos", type: "Men's", price: 1999 },
-    { name: "Crew Sweater", type: "Men's", price: 2299 },
-    { name: "Denim Jacket", type: "Men's", price: 3299 },
-  ],
-  Kids: [
-    { name: "Hoodie Set", type: "Kids'", price: 1499 },
-    { name: "Winter Jacket", type: "Kids'", price: 2499, oldPrice: 2999 },
-    { name: "Joggers", type: "Kids'", price: 899 },
-    { name: "Printed Tee", type: "Kids'", price: 599 },
-    { name: "Woolen Cap", type: "Kids'", price: 399 },
+    { id: "1522f73f", name: "StyleCast Sweatshirt",                  type: "Men's",   price: 1698, img: "/products/FILE5.webp" },
+    { id: "204c0789", name: "Grey Winter Baggy Sweatshirt",          type: "Men's",   price: 1230, img: "/products/FILE6.webp" },
+    { id: "59685fa6", name: "Round Neck Graphic Sweatshirt",         type: "Men's",   price: 1199, img: "/products/FILE7.webp" },
   ],
 };
 
 const tabs = Object.keys(data);
 
 export default function HolidayGifts() {
-  // which tab is active; the grid below re-renders when this changes
   const [active, setActive] = useState("Women");
 
   return (
-    <section className="bg-white py-16">
-      <h2 className="text-center text-2xl font-semibold">Holiday Gifts</h2>
-
-      {/* Tab switcher */}
-      <div className="mx-auto mt-6 grid max-w-xl grid-cols-3 rounded-md bg-gray-100 p-1">
-        {tabs.map((t) => (
-          <button
-            key={t}
-            onClick={() => setActive(t)}
-            className={`rounded py-3 text-sm font-medium transition ${
-              active === t ? "bg-white shadow-sm" : "text-gray-600"
-            }`}
+    <section className="bg-bg py-20 px-4">
+      <div className="mx-auto max-w-6xl">
+        {/* Header */}
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-ink/40">Curated for you</p>
+            <h2 className="mt-1 font-serif text-4xl text-ink">Holiday Gifts</h2>
+          </div>
+          <Link
+            href="/products"
+            className="text-xs font-medium uppercase tracking-widest text-ink/50 underline-offset-4 hover:underline"
           >
-            {t}
-          </button>
-        ))}
+            Shop all →
+          </Link>
+        </div>
+
+        {/* Tab switcher */}
+        <div className="mt-8 inline-flex gap-1 rounded-full border border-ink/10 bg-white p-1">
+          {tabs.map((t) => (
+            <button
+              key={t}
+              onClick={() => setActive(t)}
+              className={`rounded-full px-6 py-2 text-xs font-medium uppercase tracking-wider transition-all duration-200 ${
+                active === t ? "bg-ink text-white shadow-sm" : "text-ink/50 hover:text-ink"
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* overflow-x-auto = sideways scroll; snap-x makes cards click into place */}
-      <div className="mt-8 flex snap-x gap-1 overflow-x-auto">
+      {/* Cards */}
+      <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-auto md:max-w-6xl md:px-0">
         {data[active].map((p) => (
-          <div key={p.name} className="w-72 shrink-0 snap-start">
-            {/* Soft grey box = image slot. Swap for <Image> later */}
-            <div className="aspect-square bg-stone-100" />
-            <div className="px-4 pb-6 pt-4 text-sm">
-              <p className="font-semibold">{p.name}</p>
-              <p className="text-gray-500">{p.type}</p>
-              <p className="mt-1 text-gray-600">₹{p.price}</p>
-              {/* line-through only shows when there's a sale price */}
-              {p.oldPrice && (
-                <p className="text-gray-400 line-through">₹{p.oldPrice}</p>
+          <Link
+            key={p.id}
+            href={`/products?category=${active.toLowerCase()}`}
+            className="group w-64 shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-md"
+          >
+            {/* Image */}
+            <div className="relative aspect-[3/4] overflow-hidden bg-bg">
+              <Image
+                src={p.img}
+                alt={p.name}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="256px"
+              />
+              {p.discount_price && (
+                <span className="absolute top-3 left-3 rounded-full bg-mint px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink">
+                  Sale
+                </span>
               )}
             </div>
-          </div>
-        ))}
-      </div>
 
-      <div className="mt-6 text-center">
-        <Link href="/products" className="text-sm font-medium underline">
-          Shop all
-        </Link>
+            {/* Info */}
+            <div className="px-4 py-4">
+              <p className="text-sm font-medium text-ink leading-snug">{p.name}</p>
+              <p className="mt-0.5 text-xs text-ink/40">{p.type}</p>
+              <div className="mt-2 flex items-center gap-2">
+                <span className="text-sm font-semibold text-ink">
+                  ₹{(p.discount_price ?? p.price).toLocaleString()}
+                </span>
+                {p.discount_price && (
+                  <span className="text-xs text-ink/30 line-through">
+                    ₹{p.price.toLocaleString()}
+                  </span>
+                )}
+              </div>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

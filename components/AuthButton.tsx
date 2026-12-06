@@ -5,10 +5,12 @@ import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AuthButton() {
-  const supabase = createClient();
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
+    // created inside the effect = only runs in the browser, never during prerender
+    const supabase = createClient();
+
     // Check who's logged in when the page loads
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
 
@@ -17,16 +19,19 @@ export default function AuthButton() {
       setUser(session?.user ?? null)
     );
     return () => sub.subscription.unsubscribe();
-  }, [supabase]);
+  }, []);
 
   // Sends the user to Google, then back to /auth/callback
   const login = () =>
-    supabase.auth.signInWithOAuth({
+    createClient().auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${location.origin}/auth/callback` },
     });
 
-  const style = "transition-colors hover:text-white/60";
+  const logout = () => createClient().auth.signOut();
+
+  // navbar is white, so hover fades to gray (white/60 would disappear)
+  const style = "transition-colors hover:text-black/50";
 
   if (!user)
     return (
@@ -36,7 +41,7 @@ export default function AuthButton() {
     );
 
   return (
-    <button onClick={() => supabase.auth.signOut()} className={style}>
+    <button onClick={logout} className={style}>
       {user.user_metadata.full_name?.split(" ")[0]} · Logout
     </button>
   );

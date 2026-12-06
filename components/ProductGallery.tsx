@@ -21,7 +21,7 @@ export default function ProductGallery(
             // inactive thumbs are faded, hover brings them back
             className={`h-25 w-25 shrink-0 overflow-hidden rounded-xl border-2 transition ${
               i === active
-                ? "border-wine"
+                ? "border-ink"
                 : "border-transparent opacity-60 hover:opacity-100"
             }`}
           >

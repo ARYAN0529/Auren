@@ -1,13 +1,25 @@
 @import "tailwindcss";
 
-/* wine = brand color, sand = page background (beige like your reference) */
 @theme {
-  --color-wine: #722f37;
-  --color-sand: #e5dccb;
+  --color-bg: #F2F0EB;
+  --color-ink: #1B1A18;
+  --color-lilac: #FAD1FC;
+  --color-teal: #56E7DD;
+  --color-mint: #88E2B4;
+  --color-white: #FDFDFC;
 }
 
 body {
-  background: #e5dccb; /* same as sand, so the whole page is beige */
-  color: #111111;
+  background: #F2F0EB;
+  color: #1B1A18;
   font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
 }

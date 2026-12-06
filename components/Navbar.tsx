@@ -10,7 +10,7 @@ const links = [
 
 export default function Navbar() {
   return (
-    <header className="absolute inset-x-0 top-0 z-50 bg-white text-black">
+    <header className="absolute inset-x-0 top-0 z-50 bg-bg/80 backdrop-blur-sm text-ink border-b border-ink/5">
       <nav className="mx-auto flex h-20 max-w-7xl items-center px-6">
         {/* Logo */}
         <Link

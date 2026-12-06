@@ -1,21 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useCart } from "@/lib/cartStore";
 
-type Variant = {
-  id: string; // variant id (one row in product_variants)
-  size: string; // M, S, XL
-  stock: number;
-};
-
-// the product info the cart needs (sent from the server page)
-type Product = {
-  id: string;
-  name: string;
-  price: number; // final price, discount already applied
-  image: string;
-};
+type Variant = { id: string; size: string; stock: number };
+type Product  = { id: string; name: string; price: number; image: string };
 
 export default function SizePicker({
   variants,
@@ -24,55 +14,82 @@ export default function SizePicker({
   variants: Variant[];
   product: Product;
 }) {
-  // Which size the customer clicked (null = none yet)
   const [selected, setSelected] = useState<string | null>(null);
-
-  // grab only addItem from the store, so this component doesn't re-render on every cart change
+  const [added, setAdded]       = useState(false);
   const addItem = useCart((s) => s.addItem);
 
   function handleAdd() {
-    // find the full variant from the clicked id, we need its size label
     const variant = variants.find((v) => v.id === selected);
     if (!variant) return;
 
     addItem({
       productId: product.id,
-      name: product.name,
-      price: product.price,
-      image: product.image,
-      size: variant.size,
+      name:      product.name,
+      price:     product.price,
+      image:     product.image,
+      size:      variant.size,
     });
+
+    setAdded(true);
   }
 
   return (
-    <div className="mt-8">
-      <p className="text-sm font-medium">Select size</p>
+    <div>
+      {/* Size label */}
+      <p className="text-xs font-medium uppercase tracking-widest text-ink/50">
+        Select size
+      </p>
 
-      <div className="mt-3 flex gap-3">
-        {variants.map((v) => (
-          <button
-            key={v.id}
-            disabled={v.stock === 0} // out of stock = can't click
-            onClick={() => setSelected(v.id)}
-            className={`h-12 w-12 border text-sm transition ${
-              selected === v.id
-                ? "border-black bg-black text-white"
-                : "border-gray-400 hover:border-black"
-            } disabled:cursor-not-allowed disabled:text-gray-300 disabled:line-through`}
-          >
-            {v.size}
-          </button>
-        ))}
+      {/* Size buttons */}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {variants.map((v) => {
+          const isSelected = selected === v.id;
+          const oos        = v.stock === 0;
+          return (
+            <button
+              key={v.id}
+              disabled={oos}
+              onClick={() => { setSelected(v.id); setAdded(false); }}
+              className={`h-11 min-w-[2.75rem] rounded-lg border px-3 text-sm font-medium transition-all duration-200
+                ${isSelected
+                  ? "border-ink bg-ink text-white shadow-sm"
+                  : "border-ink/15 bg-white text-ink hover:border-ink/50"
+                }
+                ${oos ? "cursor-not-allowed opacity-30 line-through" : ""}
+              `}
+            >
+              {v.size}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Disabled until a size is picked */}
-      <button
-        disabled={!selected}
-        onClick={handleAdd}
-        className="mt-8 w-full bg-wine py-4 text-sm font-medium uppercase tracking-widest text-white transition hover:bg-wine/90 disabled:bg-gray-300"
-      >
-        {selected ? "Add to cart" : "Select a size"}
-      </button>
+      {/* Action buttons */}
+      <div className="mt-6 flex flex-col gap-3">
+        {/* Add to cart */}
+        <button
+          disabled={!selected}
+          onClick={handleAdd}
+          className={`w-full rounded-xl py-4 text-sm font-medium uppercase tracking-widest transition-all duration-300
+            ${selected
+              ? "bg-ink text-white hover:bg-black active:scale-[0.98]"
+              : "cursor-not-allowed bg-ink/10 text-ink/30"
+            }
+          `}
+        >
+          {added ? "✓ Added to cart" : selected ? "Add to cart" : "Select a size"}
+        </button>
+
+        {/* View cart — only shown after adding */}
+        {added && (
+          <Link
+            href="/cart"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-ink/20 py-4 text-sm font-medium tracking-wide text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-white"
+          >
+            View cart →
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
