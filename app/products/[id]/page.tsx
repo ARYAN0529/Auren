@@ -32,31 +32,33 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
     : null;
 
   return (
-    <div className="grid items-start gap-8 md:grid-cols-[1.1fr_1fr] lg:gap-20">
-      {/* Gallery — sticky on desktop */}
-      <div className="md:sticky md:top-28">
+    // Mobile: 1 column (image on top, info below). md and up: 2 columns.
+    // Gap grows with the screen: 6 -> 10 -> 20
+    <div className="grid items-start gap-6 md:grid-cols-[1.1fr_1fr] md:gap-10 lg:gap-20">
+      {/* Gallery: sticky only on desktop. min-w-0 stops wide images from stretching the grid */}
+      <div className="min-w-0 md:sticky md:top-28">
         <ProductGallery images={p.images ?? []} name={p.name} />
       </div>
 
       {/* Info panel */}
-      <div className="flex flex-col">
-        {/* Breadcrumb */}
-        <nav className="mb-5 flex items-center gap-2 text-[11px] uppercase tracking-widest text-ink/35">
-          <Link href="/products" className="transition-colors hover:text-ink">
+      <div className="flex min-w-0 flex-col">
+        {/* Breadcrumb: long product names get cut with "..." instead of overflowing */}
+        <nav className="mb-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-ink/35 sm:mb-5">
+          <Link href="/products" className="shrink-0 transition-colors hover:text-ink">
             Shop
           </Link>
-          <span>/</span>
-          <span className="text-ink/60">{p.name}</span>
+          <span className="shrink-0">/</span>
+          <span className="truncate text-ink/60">{p.name}</span>
         </nav>
 
-        {/* Name */}
-        <h1 className="font-serif text-4xl leading-tight tracking-tight text-ink lg:text-5xl">
+        {/* Name: smaller on phones, break-words handles very long names */}
+        <h1 className="break-words font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
           {p.name}
         </h1>
 
-        {/* Price row */}
-        <div className="mt-5 flex items-baseline gap-3">
-          <span className="text-2xl font-semibold text-ink">
+        {/* Price row: flex-wrap lets the badge drop to the next line on small screens */}
+        <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-5">
+          <span className="text-xl font-semibold text-ink sm:text-2xl">
             ₹{finalPrice.toLocaleString("en-IN")}
           </span>
           {p.discount_price && (
@@ -72,15 +74,15 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         {/* Divider */}
-        <div className="mt-6 h-px bg-ink/8" />
+        <div className="mt-5 h-px bg-ink/8 sm:mt-6" />
 
         {/* Description */}
         {p.description && (
-          <p className="mt-6 text-sm leading-relaxed text-ink/55">{p.description}</p>
+          <p className="mt-5 text-sm leading-relaxed text-ink/55 sm:mt-6">{p.description}</p>
         )}
 
         {/* Size picker + add to cart */}
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           <SizePicker
             variants={variants}
             product={{
@@ -92,8 +94,8 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
           />
         </div>
 
-        {/* Perks */}
-        <div className="mt-8 grid grid-cols-2 gap-3">
+        {/* Perks: 2 columns everywhere, tighter padding and text on phones */}
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-3">
           {[
             { icon: "🚚", label: "Free Shipping" },
             { icon: "↩️", label: "7-Day Returns" },
@@ -102,7 +104,7 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
           ].map(({ icon, label }) => (
             <div
               key={label}
-              className="flex items-center gap-2.5 rounded-xl border border-ink/8 bg-white px-4 py-3 text-xs text-ink/60"
+              className="flex items-center gap-2 rounded-xl border border-ink/8 bg-white px-3 py-2.5 text-[11px] text-ink/60 sm:gap-2.5 sm:px-4 sm:py-3 sm:text-xs"
             >
               <span>{icon}</span>
               <span>{label}</span>
@@ -118,7 +120,8 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   return (
     <>
       <div className="h-20 bg-bg" />
-      <div className="mx-auto max-w-6xl px-6 py-12">
+      {/* Less padding on phones (px-4 py-6), original spacing from sm up */}
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
         <Suspense
           fallback={
             <div className="flex min-h-[60vh] items-center justify-center text-sm text-ink/40">
