@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import SizePicker from "@/components/SizePicker";
 import ProductGallery from "@/components/ProductGallery";
 import Link from "next/link";
+import { Truck, RotateCcw, ShieldCheck, Lock } from "lucide-react";
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"];
 
@@ -94,20 +95,27 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
           />
         </div>
 
-        {/* Perks: 2 columns everywhere, tighter padding and text on phones */}
-        <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-3">
+        {/* Perks */}
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3">
           {[
-            { icon: "🚚", label: "Free Shipping" },
-            { icon: "↩️", label: "7-Day Returns" },
-            { icon: "✅", label: "Genuine Product" },
-            { icon: "🔒", label: "Secure Checkout" },
-          ].map(({ icon, label }) => (
+            { icon: Truck, title: "Free Shipping", subtitle: "On all orders" },
+            { icon: RotateCcw, title: "7-Day Returns", subtitle: "Easy exchanges" },
+            { icon: ShieldCheck, title: "Genuine Product", subtitle: "100% authentic" },
+            { icon: Lock, title: "Secure Checkout", subtitle: "Encrypted payment" },
+          ].map(({ icon: Icon, title, subtitle }) => (
             <div
-              key={label}
-              className="flex items-center gap-2 rounded-xl border border-ink/8 bg-white px-3 py-2.5 text-[11px] text-ink/60 sm:gap-2.5 sm:px-4 sm:py-3 sm:text-xs"
+              key={title}
+              className="flex items-start gap-2.5 rounded-xl border border-ink/10 bg-white/70 px-3 py-3 sm:gap-3 sm:px-4 sm:py-3.5"
             >
-              <span>{icon}</span>
-              <span>{label}</span>
+              <Icon
+                className="mt-0.5 h-4 w-4 shrink-0 text-ink/70"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-ink">{title}</p>
+                <p className="mt-0.5 text-[11px] text-ink/50">{subtitle}</p>
+              </div>
             </div>
           ))}
         </div>

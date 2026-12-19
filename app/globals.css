@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #F2F0EB;
+  --color-bg: #FAF5DC;
   --color-ink: #1B1A18;
   --color-lilac: #FAD1FC;
   --color-teal: #56E7DD;
@@ -10,7 +10,7 @@
 }
 
 body {
-  background: #F2F0EB;
+  background: #FAF5DC;
   color: #1B1A18;
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
