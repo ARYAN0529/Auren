@@ -1,27 +1,81 @@
 import Link from "next/link";
 
-export default function Footer() { return ( <footer className="border-t border-black/5 bg-white"> <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 py-7 md:flex-row md:px-10">
+export default function Footer() {
+  return (
+    <footer className="border-t border-ink/10 bg-ink text-white">
+      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+          {/* Brand */}
+          <div>
+            <Link
+              href="/"
+              className="font-serif text-xl font-semibold tracking-[0.26em] text-white"
+            >
+              AUREN
+            </Link>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/60">
+              Modern essentials designed for everyday living. Heavyweight fabrics, clean silhouettes, and honest pricing.
+            </p>
+          </div>
 
-    {/* Logo */}
-    <Link
-      href="/"
-      className="text-lg font-semibold tracking-[0.22em] text-black"
-    >
-      AUREN
-    </Link>
+          {/* Shop links */}
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/45">
+              Shop
+            </p>
+            <ul className="mt-4 space-y-2.5 text-xs text-white/75">
+              <li>
+                <Link href="/products" className="transition-colors hover:text-white">
+                  All Essentials
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?sort=new" className="transition-colors hover:text-white">
+                  New Arrivals
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?category=women" className="transition-colors hover:text-white">
+                  Women
+                </Link>
+              </li>
+              <li>
+                <Link href="/products?category=men" className="transition-colors hover:text-white">
+                  Men
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-    {/* Copyright */}
-    <p className="text-[10px] font-medium tracking-wider text-gray-400">
-      © 2026 AUREN. ALL RIGHTS RESERVED.
-    </p>
+          {/* Customer Care */}
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/45">
+              Customer Care
+            </p>
+            <ul className="mt-4 space-y-2.5 text-xs text-white/75">
+              <li>
+                <Link href="/cart" className="transition-colors hover:text-white">
+                  Shopping Bag
+                </Link>
+              </li>
+              <li>
+                <span className="text-white/60">Free Pan-India Shipping</span>
+              </li>
+              <li>
+                <span className="text-white/60">7-Day Easy Returns</span>
+              </li>
+              <li>
+                <span className="text-white/60">Encrypted Checkout</span>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-    {/* Tagline */}
-    <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">
-      Designed for everyday living.
-    </p>
-
-  </div>
-</footer>
-
-
-); }
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-white/45 sm:flex-row">
+          <p>© 2026 AUREN. All rights reserved.</p>
+          <p className="uppercase tracking-[0.2em]">Designed for everyday living</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -34,7 +34,7 @@ export default function HolidayGifts() {
   const [active, setActive] = useState("Women");
 
   return (
-    <section className="bg-bg py-20 px-4">
+    <section className="bg-bg py-10 px-4">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="flex items-end justify-between">
@@ -51,7 +51,7 @@ export default function HolidayGifts() {
         </div>
 
         {/* Tab switcher */}
-        <div className="mt-8 inline-flex gap-1 rounded-full border border-ink/10 bg-white p-1">
+        <div className="mt-5 inline-flex gap-1 rounded-full border border-ink/10 bg-white p-1">
           {tabs.map((t) => (
             <button
               key={t}
@@ -67,12 +67,12 @@ export default function HolidayGifts() {
       </div>
 
       {/* Cards */}
-      <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-auto md:max-w-6xl md:px-0">
+      <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-auto md:grid md:max-w-6xl md:grid-cols-4 md:overflow-visible md:px-0">
         {data[active].map((p) => (
           <Link
             key={p.id}
             href={`/products?category=${active.toLowerCase()}`}
-            className="group w-64 shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow duration-300 hover:shadow-md"
+            className="group w-60 shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/20 hover:bg-white hover:shadow-md md:w-auto"
           >
             {/* Image */}
             <div className="relative aspect-[3/4] overflow-hidden bg-bg">
@@ -92,17 +92,22 @@ export default function HolidayGifts() {
 
             {/* Info */}
             <div className="px-4 py-4">
-              <p className="text-sm font-medium text-ink leading-snug">{p.name}</p>
-              <p className="mt-0.5 text-xs text-ink/40">{p.type}</p>
-              <div className="mt-2 flex items-center gap-2">
-                <span className="text-sm font-semibold text-ink">
-                  ₹{(p.discount_price ?? p.price).toLocaleString()}
-                </span>
-                {p.discount_price && (
-                  <span className="text-xs text-ink/30 line-through">
-                    ₹{p.price.toLocaleString()}
+              <p className="truncate text-sm font-medium text-ink leading-snug">{p.name}</p>
+              <p className="mt-0.5 text-xs text-ink/45">{p.type}</p>
+              <div className="mt-2.5 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold text-ink">
+                    ₹{(p.discount_price ?? p.price).toLocaleString("en-IN")}
                   </span>
-                )}
+                  {p.discount_price && (
+                    <span className="text-xs text-ink/35 line-through">
+                      ₹{p.price.toLocaleString("en-IN")}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[11px] font-medium text-ink/45 transition-colors group-hover:text-ink">
+                  Explore →
+                </span>
               </div>
             </div>
           </Link>

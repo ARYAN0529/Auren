@@ -127,9 +127,8 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
 export default function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
-      <div className="h-20 bg-bg" />
       {/* Less padding on phones (px-4 py-6), original spacing from sm up */}
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
         <Suspense
           fallback={
             <div className="flex min-h-[60vh] items-center justify-center text-sm text-ink/40">

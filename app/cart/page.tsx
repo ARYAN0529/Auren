@@ -25,10 +25,7 @@ export default function CartPage() {
 
   return (
     <main className="min-h-screen bg-bg text-ink">
-      {/* navbar spacer */}
-      <div className="h-20 bg-bg" />
-
-      <div className="mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-10">
+      <div className="mx-auto max-w-6xl px-5 pb-14 pt-6 sm:px-10 sm:pt-8">
 
         {/* Page title */}
         <h1 className={`${cursive.className} text-5xl font-semibold text-ink sm:text-6xl`}>

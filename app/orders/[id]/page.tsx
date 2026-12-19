@@ -71,11 +71,17 @@ async function OrderDetail({ params }: { params: Promise<{ id: string }> }) {
       {cancelled ? (
         <p className="text-red-600">This order was cancelled.</p>
       ) : (
-        <ol className="grid grid-cols-5 gap-2 text-center text-xs">
+        <ol className="grid grid-cols-1 gap-3 text-left text-xs sm:grid-cols-5 sm:gap-2 sm:text-center">
           {STEPS.map((s, i) => (
-            <li key={s.key}>
-              <div className={`mb-2 h-1 ${i <= current ? "bg-wine" : "bg-neutral-200"}`} />
-              <span className={i <= current ? "font-medium" : "text-neutral-400"}>{s.label}</span>
+            <li key={s.key} className="flex items-center gap-3 sm:block">
+              <div
+                className={`h-2 w-2 shrink-0 rounded-full sm:mb-2 sm:h-1 sm:w-full sm:rounded-none ${
+                  i <= current ? "bg-ink" : "bg-ink/15"
+                }`}
+              />
+              <span className={i <= current ? "font-medium text-ink" : "text-ink/40"}>
+                {s.label}
+              </span>
             </li>
           ))}
         </ol>
