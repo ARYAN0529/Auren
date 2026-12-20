@@ -1,157 +1,116 @@
 # AUREN
 
-A full-stack clothing e-commerce website. Browse products, pick a size, add to cart, save delivery addresses, pay with Razorpay, and track the order.
+A clothing store I built to learn full-stack development. You can browse products, pick a size, add to cart, save an address, pay with Razorpay and see your order status.
 
-**Live demo:** https://aurenx-store.vercel.app (Razorpay runs in **test mode**, so no real money moves)
+Live: https://aurenx-store.vercel.app
 
-<!-- Add 2-3 screenshots here: home, product page, checkout, order confirmation -->
+Payments run in Razorpay test mode, so no real money is charged.
 
-## Tech Stack
+## Stack
 
-- **Framework:** Next.js (App Router), TypeScript
-- **Styling:** Tailwind CSS
-- **Database and Auth:** Supabase (Postgres, Google OAuth, Row Level Security)
-- **Payments:** Razorpay (test mode)
-- **Cart state:** Zustand (saved in localStorage)
-- **Validation:** Zod
-- **Deploy:** Vercel (auto-deploys from GitHub)
+- Next.js (App Router) and TypeScript
+- Tailwind CSS
+- Supabase for the database and Google login
+- Razorpay for payments
+- Cloudinary for product photos and videos
+- Zustand for the cart, Zod for validation
+- Hosted on Vercel
 
-## Features
+## What it does
 
-- Product listing with category filters (Men, Women, Sale)
-- Product detail page with an image gallery and a size picker (out-of-stock sizes are disabled)
-- Cart with size, quantity controls, and a live navbar count
-- Google sign-in
-- Saved delivery addresses (multiple, with a default, and delete)
-- Razorpay checkout (UPI, cards, net banking)
-- Order confirmation page with a status tracker
-- Stock reduces automatically when an order is paid
+- Product list with category filters
+- Product page with a size picker (sold out sizes are disabled)
+- Cart that remembers items in the browser
+- Google login
+- Saved addresses, with a default one
+- Checkout with UPI, cards and net banking
+- Order page with a status tracker
+- Stock goes down when an order is paid
+- Admin panel for orders and products, with photo and video upload
 
-## Payment Flow
+## How payment works
 
-1. Customer picks an address and clicks Pay.
-2. The server reads the cart (**product ids, sizes and quantities only**) and recalculates every price from the database.
-3. A `pending` order and its `order_items` (price snapshots) are saved in Supabase.
-4. The server creates a Razorpay order using its own calculated amount.
-5. The Razorpay popup opens and the customer pays.
-6. The server verifies the payment signature (HMAC SHA-256).
-7. A single database function marks the order `paid` and reduces stock in one transaction.
-8. The customer lands on the order page.
+1. The browser sends only product ids, sizes and quantities. Never prices.
+2. The server looks up the real prices in the database and works out the total.
+3. It saves a pending order, then creates the Razorpay order with that total.
+4. After payment, the server checks Razorpay's signature.
+5. One database function marks the order paid and lowers the stock, together in a single transaction.
 
-A **webhook** (`payment.captured`) runs the same confirmation as a backup, in case the customer closes the tab after paying.
+There is also a webhook that does the same thing. It covers the case where someone pays and closes the tab before step 4 runs. Both paths are safe to run twice, because only a pending order can become paid.
 
-## Security Decisions
+## Security choices
 
-- **Prices are never trusted from the browser.** The total is always recalculated on the server.
-- **Signatures are verified** for both the browser callback and the webhook, using constant-time comparison.
-- **Idempotent confirmation.** Only `pending` orders can become `paid`, and `razorpay_payment_id` is unique, so duplicate callbacks cannot double-process or reduce stock twice.
-- **Row Level Security** on every table. Users can read only their own cart, addresses and orders. Orders can only be written by the server (service role), never from the browser.
-- **Secrets stay on the server.** The service role key and Razorpay secret are never exposed to the client (`server-only` import on the admin client).
-- **Order snapshots.** Each order stores its own delivery address and item prices, so later edits never change past orders.
+- Prices are always calculated on the server
+- Row Level Security on every table, so users only see their own cart, addresses and orders
+- Orders can only be written by the server, not by the browser
+- The service role key and Razorpay secret never reach the browser
+- Admin pages and admin actions check the user's role on the server
+- Photo uploads are signed by the server and only admins can get a signature
+- Each order keeps its own copy of the address and prices, so later edits don't change old orders
 
-## Getting Started
+## Run it locally
 
 ```bash
-# 1. install dependencies
 npm install
-
-# 2. add environment variables (see below)
-cp .env.example .env.local
-
-# 3. start the dev server
+cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000
 
-## Environment Variables
-
-Create `.env.local`:
+## Environment variables
 
 ```env
-# Supabase
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=        # server only
+SUPABASE_SERVICE_ROLE_KEY=
 
-# Razorpay (test keys start with rzp_test_)
 RAZORPAY_KEY_ID=
-NEXT_PUBLIC_RAZORPAY_KEY_ID=      # same value as above, the popup needs it
-RAZORPAY_KEY_SECRET=              # server only
-RAZORPAY_WEBHOOK_SECRET=          # server only, same string as in the Razorpay dashboard
+NEXT_PUBLIC_RAZORPAY_KEY_ID=      # same value as RAZORPAY_KEY_ID
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
 ```
 
-## Database Setup
+## Database
 
-Run the SQL migration in the Supabase SQL Editor. It creates the tables, indexes, RLS policies, the signup trigger, and the `confirm_payment` function.
+The full schema is in `supabase/migrations/001_schema.sql`. Run it in the Supabase SQL Editor on a new project. It is meant for setting up a fresh database, so don't push it to one that already has the tables.
 
-Tables: `profiles`, `categories`, `products`, `product_variants`, `addresses`, `cart`, `orders`, `order_items`.
+To make yourself an admin after logging in once:
 
-Stock is stored per size in `product_variants`, so each size has its own count.
+```sql
+update profiles set role = 'admin' where email = 'you@example.com';
+```
 
-## Testing Payments
+Then open `/admin`.
 
-Use Razorpay test mode:
+## Testing payments
 
-- **UPI:** `success@razorpay` (type it in, don't pick an app)
-- **Failure case:** `failure@razorpay`
-- **Card:** use an Indian test card from Razorpay's docs
+In Razorpay test mode, choose UPI and type `success@razorpay`. Use `failure@razorpay` to test a failed payment.
 
-## Webhook Setup
+For the webhook, add `https://your-domain/api/razorpay-webhook` in the Razorpay dashboard, select the `payment.captured` event, and use the same secret as `RAZORPAY_WEBHOOK_SECRET`.
 
-In Razorpay (Test Mode): Settings, Webhooks, Add New Webhook.
-
-- URL: `https://<your-domain>/api/razorpay-webhook`
-- Event: `payment.captured`
-- Secret: same value as `RAZORPAY_WEBHOOK_SECRET`
-
-## Project Structure
+## Folder layout
 
 ```
 app/
-  actions/
-    address.ts            # save, list, delete addresses (Zod validated)
-    order.ts              # create order, verify payment (server actions)
-  api/razorpay-webhook/
-    route.ts              # webhook: signature check, amount check, confirm
-  auth/callback/route.ts  # Google OAuth code exchange
-  products/               # listing and [id] detail pages
-  cart/page.tsx           # cart page
-  checkout/page.tsx       # address picker, Razorpay popup
-  orders/[id]/page.tsx    # confirmation and status tracker
-components/
-  Navbar.tsx, AuthButton.tsx, CartCount.tsx
-  ProductCard.tsx, ProductGallery.tsx, SizePicker.tsx
-lib/
-  cartStore.ts            # Zustand cart
-  payments.ts             # markOrderPaid (shared by verify and webhook)
-  supabase/
-    client.ts             # browser client
-    server.ts             # server client (reads the login session)
-    admin.ts              # service role client (server only)
-proxy.ts                  # refreshes the Supabase session on each request
+  actions/        server actions (addresses, orders, admin)
+  admin/          dashboard, orders, products
+  api/            razorpay webhook, cloudinary signing
+  auth/callback/  Google login redirect
+  cart, checkout, orders/[id], products/
+components/       Navbar, ProductCard, SizePicker, admin forms
+lib/              cart store, payments, supabase clients, admin check
+proxy.ts          keeps the login session fresh
 ```
 
-## Roadmap
+## Still to do
 
-- [x] Product listing and detail pages
-- [x] Cart (add, update, remove)
-- [x] Google login (Supabase Auth)
-- [x] Saved addresses
-- [x] Checkout with Razorpay (test mode)
-- [x] Signature verification and webhook
-- [x] Orders saved in Supabase, stock reduction
-- [ ] My Orders list
-- [ ] Require login at checkout
-- [ ] Edit address and choose default
-- [ ] Admin panel (add products, update order status)
-- [ ] Cloudinary image and video uploads
-
-## Scripts
-
-| Command         | What it does             |
-| --------------- | ------------------------ |
-| `npm run dev`   | Start the dev server     |
-| `npm run build` | Build for production     |
-| `npm run start` | Run the production build |
-| `npm run lint`  | Run ESLint               |
+- My Orders page for customers
+- Make checkout require login
+- Edit an address and pick the default
+- Refunds and restoring stock when an order is cancelled
+- Real Razorpay keys (needs KYC)

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createProduct, updateProduct } from "@/app/actions/admin-products";
+import MediaUploader from "@/components/admin/MediaUploader";
 
 type Category = { id: string; name: string };
 
@@ -23,7 +24,6 @@ const input =
   "w-full border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-black";
 const label = "mb-1 block text-sm font-medium";
 
-// Starting sizes for a new product (change the stock numbers as needed)
 const DEFAULT_SIZES = ["S", "M", "L", "XL"].map((size) => ({ size, stock: 10 }));
 
 export default function ProductForm({
@@ -42,9 +42,9 @@ export default function ProductForm({
     initial?.discount_price != null ? String(initial.discount_price) : ""
   );
   const [categoryId, setCategoryId] = useState(initial?.category_id ?? "");
-  // One URL per line. Cloudinary upload will fill this later
-  const [images, setImages] = useState((initial?.images ?? []).join("\n"));
-  const [videoUrl, setVideoUrl] = useState(initial?.video_url ?? "");
+  // Lists of uploaded URLs (first image = main photo). Video is a list of 0 or 1
+  const [images, setImages] = useState<string[]>(initial?.images ?? []);
+  const [videos, setVideos] = useState<string[]>(initial?.video_url ? [initial.video_url] : []);
   const [isActive, setIsActive] = useState(initial?.is_active ?? true);
   const [variants, setVariants] = useState(initial?.variants ?? DEFAULT_SIZES);
 
@@ -67,8 +67,8 @@ export default function ProductForm({
       price: Number(price),
       discountPrice: discount === "" ? null : Number(discount),
       categoryId,
-      images: images.split("\n").map((s) => s.trim()).filter(Boolean),
-      videoUrl,
+      images,
+      videoUrl: videos[0] ?? "",
       isActive,
       variants,
     };
@@ -147,15 +147,13 @@ export default function ProductForm({
       </div>
 
       <div>
-        <label className={label}>Image URLs (one per line, first one is the main photo)</label>
-        <textarea value={images} onChange={(e) => setImages(e.target.value)} rows={4}
-          placeholder="/products/file1.webp" className={input} />
+        <label className={label}>Photos (first one is the main photo)</label>
+        <MediaUploader kind="image" urls={images} onChange={setImages} max={8} />
       </div>
 
       <div>
-        <label className={label}>Video URL (optional)</label>
-        <input value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)}
-          placeholder="https://..." className={input} />
+        <label className={label}>Video (optional)</label>
+        <MediaUploader kind="video" urls={videos} onChange={setVideos} max={1} />
       </div>
 
       <label className="flex items-center gap-2 text-sm">
