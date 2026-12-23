@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink/10 bg-ink text-white">
-      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10">
+    <footer className="rounded-t-[2rem] bg-ink text-white sm:rounded-t-[3rem]">
+      <div className="mx-auto max-w-7xl px-6 pt-10 pb-6 md:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           {/* Brand */}
           <div>
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-[11px] text-white/45 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/45 sm:flex-row">
           <p>© 2026 AUREN. All rights reserved.</p>
           <p className="uppercase tracking-[0.2em]">Designed for everyday living</p>
         </div>

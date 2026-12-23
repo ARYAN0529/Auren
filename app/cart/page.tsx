@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Dancing_Script } from "next/font/google";
+import { ArrowRight, Lock, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cartStore";
 
 const cursive = Dancing_Script({ subsets: ["latin"], weight: ["500", "600"] });
@@ -24,43 +25,45 @@ export default function CartPage() {
   const total     = subtotal + shipping;
 
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <div className="mx-auto max-w-6xl px-5 pb-14 pt-6 sm:px-10 sm:pt-8">
+    <main className="bg-bg text-ink">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-5 sm:px-8 sm:pt-6">
 
         {/* Page title */}
-        <h1 className={`${cursive.className} text-5xl font-semibold text-ink sm:text-6xl`}>
+        <h1 className={`${cursive.className} text-4xl font-semibold text-ink sm:text-5xl`}>
           Shopping Cart
         </h1>
 
         {!mounted ? (
-          <div className="py-24 text-center text-sm text-ink/30">Loading…</div>
+          <div className="py-16 text-center text-sm text-ink/30">Loading…</div>
         ) : items.length === 0 ? (
           /* Empty state */
-          <section className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-            <div className="mb-6 text-5xl">🛍️</div>
+          <section className="flex flex-col items-center justify-center py-14 text-center">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-ink/10 bg-white text-ink/60">
+              <ShoppingBag className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
+            </div>
             <h2 className="font-serif text-3xl text-ink">Your bag is empty.</h2>
-            <p className="mt-3 max-w-xs text-sm leading-6 text-ink/45">
+            <p className="mt-2 max-w-xs text-sm leading-6 text-ink/45">
               Explore our collection and discover something timeless.
             </p>
             <Link
               href="/products"
-              className="mt-8 rounded-full bg-ink px-10 py-3.5 text-xs uppercase tracking-widest text-white transition hover:bg-black"
+              className="mt-6 rounded-full bg-accent px-8 py-3 text-xs uppercase tracking-widest text-white transition hover:bg-accent/90"
             >
               Discover Collection
             </Link>
           </section>
         ) : (
-          <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_360px] xl:gap-16">
+          <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_360px] xl:gap-12">
 
             {/* ── Items ── */}
             <section className="space-y-0">
               {items.map((item) => (
                 <article
                   key={item.productId + item.size}
-                  className="grid grid-cols-[100px_1fr] gap-5 border-b border-ink/8 py-7 sm:grid-cols-[140px_1fr_auto] sm:gap-8"
+                  className="grid grid-cols-[90px_1fr] gap-4 border-b border-ink/8 py-5 first:pt-2 sm:grid-cols-[120px_1fr_auto] sm:gap-6"
                 >
                   {/* Image */}
-                  <div className="aspect-[3/4] overflow-hidden rounded-xl bg-white">
+                  <div className="aspect-[3/4] overflow-hidden rounded-xl border border-ink/10 bg-white">
                     {item.image && (
                       <img
                         src={item.image}
@@ -71,21 +74,21 @@ export default function CartPage() {
                   </div>
 
                   {/* Info */}
-                  <div className="flex flex-col justify-between py-1">
+                  <div className="flex flex-col justify-between py-0.5">
                     <div>
-                      <h2 className="font-serif text-xl leading-snug text-ink">
+                      <h2 className="font-serif text-lg leading-snug text-ink sm:text-xl">
                         {item.name}
                       </h2>
-                      <p className="mt-2 text-xs text-ink/40 uppercase tracking-wider">
+                      <p className="mt-1 text-xs uppercase tracking-wider text-ink/45">
                         Size: {item.size}
                       </p>
-                      <p className="mt-3 text-sm font-semibold text-ink">
+                      <p className="mt-2 text-sm font-semibold text-ink">
                         {fmt(item.price)}
                       </p>
                     </div>
 
                     {/* Qty controls */}
-                    <div className="mt-6 flex items-center gap-4">
+                    <div className="mt-4 flex items-center gap-4">
                       <div className="flex h-9 items-center rounded-lg border border-ink/15 bg-white overflow-hidden">
                         <button
                           aria-label="Decrease"
@@ -125,52 +128,59 @@ export default function CartPage() {
             </section>
 
             {/* ── Summary ── */}
-            <aside className="lg:sticky lg:top-28">
-              <div className="rounded-2xl border border-ink/8 bg-white p-6 sm:p-8">
+            <aside className="lg:sticky lg:top-24">
+              <div className="rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
                 <h2 className="font-serif text-2xl text-ink">Order Summary</h2>
 
-                <div className="mt-8 space-y-4 border-b border-ink/8 pb-6">
+                <div className="mt-5 space-y-3 border-b border-ink/8 pb-4">
                   <div className="flex justify-between text-sm">
-                    <span className="text-ink/45">Subtotal</span>
+                    <span className="text-ink/55">Subtotal</span>
                     <span className="font-medium">{fmt(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-ink/45">Shipping</span>
+                    <span className="text-ink/55">Shipping</span>
                     <span className="font-medium">
                       {shipping === 0 ? "Free" : fmt(shipping)}
                     </span>
                   </div>
                   {shipping > 0 && (
-                    <p className="rounded-lg bg-bg px-3 py-2 text-xs text-ink/50">
+                    <p className="rounded-lg bg-bg px-3 py-2 text-xs text-ink/60">
                       Add {fmt(FREE_SHIPPING_MIN - subtotal)} more for free shipping.
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-5">
+                <div className="flex items-center justify-between pt-4">
                   <span className="text-sm font-medium text-ink">Total</span>
                   <span className="text-xl font-semibold text-ink">{fmt(total)}</span>
                 </div>
-                <p className="mt-1 text-[11px] text-ink/30">Inclusive of applicable taxes.</p>
+                <p className="mt-1 text-[11px] text-ink/40">Inclusive of applicable taxes.</p>
 
                 <Link
                   href="/checkout"
-                  className="group mt-7 flex w-full items-center justify-between rounded-xl bg-ink px-6 py-4 text-white transition-colors duration-300 hover:bg-black"
+                  className="animate-btn-wave group mt-5 flex w-full items-center justify-between rounded-xl bg-ink px-6 py-3.5 text-white shadow-sm transition-opacity duration-200 hover:opacity-95"
                 >
-                  <span className="text-xs uppercase tracking-widest">Proceed to Checkout</span>
-                  <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  <span className="text-xs font-medium uppercase tracking-widest">
+                    Proceed to Checkout
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </Link>
 
                 <Link
                   href="/products"
-                  className="mt-3 flex w-full items-center justify-center rounded-xl border border-ink/15 py-3.5 text-xs font-medium uppercase tracking-widest text-ink/60 transition hover:border-ink hover:text-ink"
+                  className="mt-2.5 flex w-full items-center justify-center rounded-xl border border-ink/15 py-3 text-xs font-medium uppercase tracking-widest text-ink/65 transition hover:border-ink hover:text-ink"
                 >
                   Continue Shopping
                 </Link>
               </div>
 
-              <p className="mt-4 text-center text-[10px] tracking-widest text-ink/25 uppercase">
-                🔒 Secure checkout
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-widest text-ink/40">
+                <Lock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+                <span>Secure checkout</span>
               </p>
             </aside>
           </div>

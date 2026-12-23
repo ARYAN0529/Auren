@@ -72,8 +72,8 @@ export default function SizePicker({
           onClick={handleAdd}
           className={`w-full rounded-xl py-4 text-sm font-medium uppercase tracking-widest transition-all duration-300
             ${selected
-              ? "bg-ink text-white hover:bg-black active:scale-[0.98]"
-              : "cursor-not-allowed bg-ink/10 text-ink/30"
+              ? "bg-accent text-white hover:bg-accent/90 active:scale-[0.98]"
+              : "cursor-not-allowed bg-ink/10 text-muted"
             }
           `}
         >

@@ -16,13 +16,10 @@ export default function CartCount() {
   return (
     <Link
       href="/cart"
-      className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white/60 px-2.5 py-1 text-ink transition-colors hover:border-ink/40 hover:bg-white sm:px-3.5 sm:py-1.5"
+      className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-black"
     >
       <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-      <span>Cart</span>
-      <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white">
-        {displayCount}
-      </span>
+      <span>Bag ({displayCount})</span>
     </Link>
   );
 }

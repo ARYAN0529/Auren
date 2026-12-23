@@ -57,8 +57,8 @@ async function ProductGrid({ searchParams }: { searchParams: Params }) {
                 href={f.href}
                 className={`rounded-full px-5 py-2 text-xs font-medium uppercase tracking-wider transition-all ${
                   active
-                    ? "bg-ink text-white shadow-sm"
-                    : "border border-ink/15 bg-white/60 text-ink/70 hover:border-ink/40 hover:text-ink"
+                    ? "bg-accent text-white shadow-sm"
+                    : "border border-ink/15 bg-white text-muted hover:border-ink/40 hover:text-ink"
                 }`}
               >
                 {f.label}
@@ -78,7 +78,7 @@ async function ProductGrid({ searchParams }: { searchParams: Params }) {
           <p className="mt-2 text-sm text-ink/55">Try browsing our full collection.</p>
           <Link
             href="/products"
-            className="mt-6 inline-block rounded-full bg-ink px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white"
+            className="mt-6 inline-block rounded-full bg-accent px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-accent/90"
           >
             View All
           </Link>

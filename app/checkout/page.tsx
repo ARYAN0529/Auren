@@ -4,7 +4,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import Script from "next/script";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, MapPin, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { Dancing_Script } from "next/font/google";
+import { Check, Lock, MapPin, Plus, ShieldCheck, Trash2 } from "lucide-react";
 import {
   saveAddress,
   getAddresses,
@@ -22,9 +23,11 @@ declare global {
   }
 }
 
+const cursive = Dancing_Script({ subsets: ["latin"], weight: ["500", "600"] });
+
 const input =
-  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/35 outline-none transition focus:border-ink";
-const label = "mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink/60";
+  "w-full rounded-xl border border-[#EAE5D8] bg-bg/35 px-4 py-3 text-sm text-ink placeholder:text-ink/35 outline-none transition focus:border-ink focus:bg-white";
+const label = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/65";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -135,63 +138,55 @@ export default function CheckoutPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-bg px-5 py-20 text-center text-sm text-ink/45">
+      <main className="bg-bg px-4 py-14 text-center text-sm text-ink/45">
         Loading checkout…
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-bg px-4 py-6 text-ink sm:px-6 sm:py-8">
+    <main className="bg-bg px-4 pb-12 pt-5 text-ink sm:px-8 sm:pt-6">
       {/* Loads Razorpay's checkout popup script */}
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
 
-      <div className="mx-auto max-w-6xl">
-        {/* Breadcrumb */}
-        <nav className="mb-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-ink/45">
-          <Link href="/cart" className="transition-colors hover:text-ink">
-            Bag
-          </Link>
-          <span>/</span>
-          <span className="text-ink">Checkout</span>
-        </nav>
-
-        <h1 className="font-serif text-3xl tracking-tight text-ink sm:text-4xl lg:text-5xl">
+      <div className="mx-auto max-w-7xl">
+        <h1 className={`${cursive.className} text-4xl font-semibold text-ink sm:text-5xl`}>
           Checkout
         </h1>
 
-        <div className="mt-5 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1fr_380px] lg:gap-12">
+        <div className="mt-5 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_340px] lg:gap-8">
           {/* ── Left: Shipping & Addresses ── */}
           <div className="space-y-6">
             {/* SAVED ADDRESSES */}
             {addresses.length > 0 && (
-              <section className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/60">
-                    Shipping Address
-                  </h2>
+              <section className="rounded-2xl border border-[#EAE5D8] bg-white p-5 shadow-xs sm:p-6">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-ink/60" strokeWidth={1.75} />
+                    <h2 className="font-serif text-xl text-ink">Delivery Address</h2>
+                  </div>
                   {!showForm && (
                     <button
                       type="button"
                       onClick={() => setShowForm(true)}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-ink underline underline-offset-4 transition-colors hover:text-ink/70"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE5D8] bg-bg/60 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-wider text-ink transition-colors hover:border-ink/40 hover:bg-bg"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      Add new address
+                      Add New
                     </button>
                   )}
                 </div>
 
-                <div className="space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {addresses.map((a) => {
                     const isSelected = selectedId === a.id;
                     return (
                       <label
                         key={a.id}
-                        className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition-all sm:p-5 ${
+                        className={`relative flex cursor-pointer flex-col justify-between rounded-2xl border p-4 transition-all ${
                           isSelected
-                            ? "border-ink bg-white shadow-sm"
-                            : "border-ink/10 bg-white/60 hover:border-ink/30"
+                            ? "border-ink bg-bg/45 shadow-xs"
+                            : "border-[#EAE5D8] bg-white hover:border-ink/35"
                         }`}
                       >
                         <input
@@ -199,38 +194,53 @@ export default function CheckoutPage() {
                           name="address"
                           checked={isSelected}
                           onChange={() => setSelectedId(a.id)}
-                          className="mt-1 accent-ink"
+                          className="sr-only"
                         />
-                        <div className="min-w-0 flex-1 text-sm">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <MapPin className="h-3.5 w-3.5 text-ink/50" strokeWidth={1.75} />
-                            <p className="font-medium text-ink">{a.full_name}</p>
-                            {a.is_default && (
-                              <span className="rounded-full bg-mint/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink">
-                                Default
+
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                                  isSelected
+                                    ? "border-ink bg-ink text-white"
+                                    : "border-ink/25 bg-white"
+                                }`}
+                              >
+                                {isSelected && <Check className="h-3 w-3" strokeWidth={2.5} />}
                               </span>
-                            )}
+                              <p className="text-sm font-semibold text-ink">{a.full_name}</p>
+                            </div>
+
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleDelete(a.id);
+                              }}
+                              aria-label="Delete address"
+                              className="rounded-lg p-1 text-ink/30 transition-colors hover:bg-red-50 hover:text-red-600"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            </button>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-ink/65">
+
+                          <p className="mt-2.5 text-xs leading-relaxed text-ink/70">
                             {a.address_line}
                           </p>
-                          <p className="text-xs text-ink/65">
+                          <p className="text-xs text-ink/70">
                             {a.city}, {a.state} — {a.pincode}
                           </p>
-                          <p className="mt-1 text-xs text-ink/55">Phone: {a.phone}</p>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleDelete(a.id);
-                          }}
-                          aria-label="Delete address"
-                          className="rounded-lg p-1.5 text-ink/35 transition-colors hover:bg-red-50 hover:text-red-600"
-                        >
-                          <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                        </button>
+                        <div className="mt-3 flex items-center justify-between border-t border-ink/8 pt-2.5">
+                          <p className="text-[11px] text-muted">{a.phone}</p>
+                          {a.is_default && (
+                            <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink">
+                              Default
+                            </span>
+                          )}
+                        </div>
                       </label>
                     );
                   })}
@@ -243,15 +253,15 @@ export default function CheckoutPage() {
               <form
                 onSubmit={handleSubmit}
                 autoComplete="on"
-                className="space-y-5 rounded-2xl border border-ink/10 bg-white/80 p-5 sm:p-7"
+                className="space-y-4 rounded-2xl border border-[#EAE5D8] bg-white p-5 shadow-xs sm:p-7"
               >
-                <div className="flex items-center justify-between border-b border-ink/10 pb-3.5">
+                <div className="flex items-center justify-between border-b border-[#EAE5D8] pb-3.5">
                   <h2 className="font-serif text-xl text-ink">New Shipping Address</h2>
                   {addresses.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setShowForm(false)}
-                      className="text-xs text-ink/50 underline underline-offset-4 hover:text-ink"
+                      className="text-xs font-medium text-muted underline underline-offset-4 hover:text-ink"
                     >
                       Cancel
                     </button>
@@ -383,7 +393,7 @@ export default function CheckoutPage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 rounded-full bg-ink px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition hover:bg-ink/85 disabled:opacity-50"
+                    className="flex-1 rounded-full bg-accent px-6 py-3.5 text-xs font-medium uppercase tracking-widest text-white transition hover:bg-accent/90 disabled:opacity-50"
                   >
                     {saving ? "Saving…" : "Save & Use Address"}
                   </button>
@@ -408,17 +418,23 @@ export default function CheckoutPage() {
           </div>
 
           {/* ── Right: Order Summary ── */}
-          <aside className="rounded-2xl border border-ink/10 bg-white/85 p-5 sm:p-6 lg:sticky lg:top-28">
-            <h2 className="border-b border-ink/10 pb-3.5 font-serif text-xl text-ink">
-              Order Summary
-            </h2>
+          <aside className="rounded-2xl border border-[#EAE5D8] bg-white p-4 shadow-xs sm:p-5 lg:sticky lg:top-24">
+            <div className="flex items-center justify-between border-b border-[#EAE5D8] pb-2.5">
+              <h2 className="font-serif text-lg text-ink">Order Summary</h2>
+              {items.length > 0 && (
+                <span className="rounded-full bg-bg px-2.5 py-0.5 text-[11px] font-medium text-ink/70">
+                  {items.reduce((s, i) => s + i.qty, 0)}{" "}
+                  {items.reduce((s, i) => s + i.qty, 0) === 1 ? "item" : "items"}
+                </span>
+              )}
+            </div>
 
             {items.length === 0 ? (
-              <div className="py-8 text-center">
+              <div className="py-6 text-center">
                 <p className="text-sm text-ink/55">Your bag is currently empty.</p>
                 <Link
                   href="/products"
-                  className="mt-4 inline-block rounded-full border border-ink/20 px-5 py-2 text-xs font-medium uppercase tracking-wider text-ink hover:border-ink"
+                  className="mt-3 inline-block rounded-full border border-ink/20 px-5 py-2 text-xs font-medium uppercase tracking-wider text-ink hover:border-ink"
                 >
                   Browse Shop
                 </Link>
@@ -427,8 +443,8 @@ export default function CheckoutPage() {
               <>
                 <ul className="divide-y divide-ink/8">
                   {items.map((item) => (
-                    <li key={item.productId + item.size} className="flex items-center gap-3.5 py-3.5">
-                      <div className="h-16 w-12 shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-bg">
+                    <li key={item.productId + item.size} className="flex items-center gap-3 py-2.5">
+                      <div className="h-12 w-10 shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-bg">
                         {item.image && (
                           <img
                             src={item.image}
@@ -438,28 +454,30 @@ export default function CheckoutPage() {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-ink">{item.name}</p>
-                        <p className="mt-0.5 text-[11px] uppercase tracking-wider text-ink/45">
+                        <p className="truncate text-xs font-medium text-ink sm:text-sm">{item.name}</p>
+                        <p className="mt-0.5 text-[10px] uppercase tracking-wider text-ink/45">
                           Size {item.size} · Qty {item.qty}
                         </p>
                       </div>
-                      <p className="text-sm font-semibold text-ink">
+                      <p className="text-xs font-semibold text-ink sm:text-sm">
                         ₹{(item.price * item.qty).toLocaleString("en-IN")}
                       </p>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 space-y-2 border-t border-ink/10 pt-4 text-sm">
+                <div className="mt-3 space-y-1.5 border-t border-[#EAE5D8] pt-3 text-xs sm:text-sm">
                   <div className="flex justify-between text-ink/60">
                     <span>Subtotal</span>
                     <span>₹{total.toLocaleString("en-IN")}</span>
                   </div>
                   <div className="flex justify-between text-ink/60">
                     <span>Shipping</span>
-                    <span className="font-medium text-ink">Free</span>
+                    <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold text-ink">
+                      Free
+                    </span>
                   </div>
-                  <div className="flex justify-between border-t border-ink/10 pt-3 text-base font-semibold text-ink">
+                  <div className="flex justify-between border-t border-[#EAE5D8] pt-2.5 text-sm font-semibold text-ink sm:text-base">
                     <span>Total</span>
                     <span>₹{total.toLocaleString("en-IN")}</span>
                   </div>
@@ -469,7 +487,7 @@ export default function CheckoutPage() {
                   <button
                     onClick={handlePay}
                     disabled={!selectedId || items.length === 0 || paying}
-                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-xs font-medium uppercase tracking-widest text-white transition hover:bg-ink/85 disabled:opacity-50"
+                    className="animate-btn-wave mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-xs font-medium uppercase tracking-widest text-white shadow-sm transition-opacity hover:opacity-95 disabled:opacity-50"
                   >
                     <Lock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                     <span>
@@ -477,14 +495,14 @@ export default function CheckoutPage() {
                     </span>
                   </button>
                 ) : (
-                  <p className="mt-5 rounded-xl bg-bg px-3.5 py-2.5 text-center text-xs text-ink/60">
+                  <p className="mt-4 rounded-xl bg-bg px-3 py-2 text-center text-xs text-ink/60">
                     Save your shipping address to continue to payment.
                   </p>
                 )}
 
-                <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-ink/50">
-                  <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                  <span>256-bit encrypted checkout via Razorpay</span>
+                <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ink/50">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-ink/60" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Encrypted checkout via Razorpay</span>
                 </div>
               </>
             )}

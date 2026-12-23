@@ -55,9 +55,12 @@ export default function HolidayGifts() {
           {tabs.map((t) => (
             <button
               key={t}
+              type="button"
               onClick={() => setActive(t)}
               className={`rounded-full px-6 py-2 text-xs font-medium uppercase tracking-wider transition-all duration-200 ${
-                active === t ? "bg-ink text-white shadow-sm" : "text-ink/50 hover:text-ink"
+                active === t
+                  ? "bg-ink text-white shadow-sm"
+                  : "text-ink/60 hover:text-ink"
               }`}
             >
               {t}
@@ -84,7 +87,7 @@ export default function HolidayGifts() {
                 sizes="256px"
               />
               {p.discount_price && (
-                <span className="absolute top-3 left-3 rounded-full bg-mint px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink">
+                <span className="absolute top-3 left-3 rounded-full bg-secondary px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-ink">
                   Sale
                 </span>
               )}

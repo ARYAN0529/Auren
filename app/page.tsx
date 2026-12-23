@@ -1,110 +1,137 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Dancing_Script } from "next/font/google";
 import { ArrowRight, Sparkles, ShieldCheck, Truck } from "lucide-react";
 import HolidayGifts from "@/components/HolidayGifts";
+
+const cursive = Dancing_Script({ subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export default function Home() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-bg px-6 py-8 md:py-10">
-        {/* Subtle ambient glow */}
-        <div className="pointer-events-none absolute -top-32 -left-32 h-[380px] w-[380px] rounded-full bg-lilac/25 blur-3xl" />
-        <div className="pointer-events-none absolute top-1/2 -right-24 h-[300px] w-[300px] rounded-full bg-teal/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[240px] w-[240px] rounded-full bg-mint/15 blur-3xl" />
-
+      <section className="relative overflow-hidden bg-bg px-4 pt-4 pb-6 sm:px-6 md:py-6">
         <div className="relative z-10 mx-auto max-w-6xl">
           {/* Main layout: headline left, images right */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center md:gap-8">
             {/* Left — editorial copy */}
-            <div>
-              <h1 className="font-serif text-5xl leading-[1.04] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-                Wear<br />What<br />
-                <span className="italic">Matters.</span>
+            <div className="flex flex-col items-start">
+              <h1
+                className={`${cursive.className} text-5xl leading-[0.95] tracking-tight text-ink sm:text-6xl lg:text-[4.75rem]`}
+              >
+                Wear<br />
+                What<br />
+                <span className="text-accent">Matters.</span>
               </h1>
 
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/60 sm:text-base">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
                 Timeless essentials designed for everyday living. New season pieces at our best prices.
               </p>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
                 <Link
                   href="/products"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 text-sm font-medium tracking-wide text-white transition-all duration-200 hover:bg-ink/85 sm:w-auto"
+                  className="relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-ink px-7 py-3 text-sm font-medium tracking-wide text-white shadow-sm transition-colors duration-200 hover:bg-black sm:w-auto"
                 >
-                  <span>Shop Collection</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className="animate-btn-wave pointer-events-none absolute inset-y-0 left-0 w-2/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                  />
+                  <span className="relative">Shop Collection</span>
+                  <ArrowRight
+                    className="relative h-4 w-4"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </Link>
                 <Link
                   href="/products?sort=new"
-                  className="inline-flex w-full items-center justify-center rounded-full border border-ink/20 bg-white/50 px-7 py-3 text-sm font-medium tracking-wide text-ink transition-all duration-200 hover:border-ink hover:bg-white sm:w-auto"
+                  className="inline-flex w-full items-center justify-center rounded-full border border-ink/15 bg-white px-7 py-3 text-sm font-medium tracking-wide text-ink transition-all duration-200 hover:border-ink/40 sm:w-auto"
                 >
                   New Arrivals
                 </Link>
               </div>
 
               {/* Mini stats */}
-              <div className="mt-8 grid max-w-md grid-cols-3 gap-6 border-t border-ink/10 pt-6">
+              <div className="mt-6 grid w-full max-w-md grid-cols-3 divide-x divide-ink/10 rounded-2xl border border-ink/10 bg-white/85 py-3 text-center shadow-xs">
                 {[
                   { stat: "10k+", label: "Products" },
                   { stat: "40%", label: "Max off" },
                   { stat: "Free", label: "Returns" },
                 ].map(({ stat, label }) => (
-                  <div key={label}>
-                    <p className="text-xl font-semibold tracking-tight text-ink">{stat}</p>
-                    <p className="mt-0.5 text-[10px] uppercase tracking-widest text-ink/45">{label}</p>
+                  <div key={label} className="px-3">
+                    <p className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                      {stat}
+                    </p>
+                    <p className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-muted">
+                      {label}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right — product image collage */}
-            <div className="relative mx-auto flex w-full max-w-[320px] justify-center md:mx-0 md:max-w-none md:justify-end">
-              {/* Large card — women */}
+            {/* Right — editorial bento image grid */}
+            <div className="grid grid-cols-2 grid-rows-2 gap-3">
+              {/* Tall featured card — Women's */}
               <Link
                 href="/products?category=women"
-                className="group relative h-[340px] w-[240px] overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm sm:h-[380px] sm:w-[270px] md:h-[420px] md:w-[300px]"
+                className="group relative row-span-2 h-[320px] overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm sm:h-[440px]"
               >
                 <Image
                   src="/products/FILE2.webp"
                   alt="Women's collection"
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 270px, 300px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 280px"
                   priority
                 />
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-bg/90 px-3.5 py-2.5 backdrop-blur-sm">
-                  <span className="text-xs font-medium tracking-wide text-ink">Women&apos;s Edit</span>
+                <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between rounded-xl bg-white/90 px-3 py-2 backdrop-blur-sm sm:inset-x-3 sm:bottom-3 sm:px-3.5 sm:py-2.5">
+                  <span className="text-[11px] font-medium tracking-wide text-ink sm:text-xs">
+                    Women&apos;s Edit
+                  </span>
                   <ArrowRight className="h-3.5 w-3.5 text-ink/60 transition-transform group-hover:translate-x-0.5" />
                 </div>
               </Link>
 
-              {/* Floating small card — men top left */}
+              {/* Top right card — Men's */}
               <Link
                 href="/products?category=men"
-                className="group absolute left-0 top-6 hidden h-[135px] w-[105px] overflow-hidden rounded-xl border border-ink/10 bg-white shadow-md sm:block md:-left-8 md:top-8 lg:-left-12 lg:h-[150px] lg:w-[120px]"
+                className="group relative h-[154px] overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm sm:h-[214px]"
               >
                 <Image
                   src="/products/FILE6.webp"
                   alt="Men's collection"
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="120px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 260px"
                 />
+                <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between rounded-xl bg-white/90 px-3 py-1.5 backdrop-blur-sm">
+                  <span className="text-[11px] font-medium tracking-wide text-ink">
+                    Men&apos;s Edit
+                  </span>
+                  <ArrowRight className="h-3 w-3 text-ink/60 transition-transform group-hover:translate-x-0.5" />
+                </div>
               </Link>
 
-              {/* Floating small card — men bottom left */}
+              {/* Bottom right card — New Arrivals */}
               <Link
-                href="/products?category=men"
-                className="group absolute bottom-8 left-0 hidden h-[125px] w-[100px] overflow-hidden rounded-xl border border-ink/10 bg-white shadow-md sm:block md:-left-6 lg:-left-8 lg:h-[140px] lg:w-[115px]"
+                href="/products?sort=new"
+                className="group relative h-[154px] overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm sm:h-[214px]"
               >
                 <Image
                   src="/products/FILE7.webp"
-                  alt="Men's sweatshirt"
+                  alt="New arrivals"
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="115px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 260px"
                 />
+                <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between rounded-xl bg-white/90 px-3 py-1.5 backdrop-blur-sm">
+                  <span className="text-[11px] font-medium tracking-wide text-ink">
+                    New Arrivals
+                  </span>
+                  <ArrowRight className="h-3 w-3 text-ink/60 transition-transform group-hover:translate-x-0.5" />
+                </div>
               </Link>
             </div>
           </div>
@@ -112,7 +139,7 @@ export default function Home() {
       </section>
 
       {/* ── Marquee strip ── */}
-      <div className="overflow-hidden border-y border-ink/10 bg-white/70 py-3.5">
+      <div className="mt-4 overflow-hidden border-y border-ink/10 bg-white/70 py-3.5">
         <div className="flex animate-marquee gap-12 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.28em] text-ink/50">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="shrink-0">
@@ -126,7 +153,7 @@ export default function Home() {
       <HolidayGifts />
 
       {/* ── Brand Values Strip ── */}
-      <section className="border-t border-ink/10 bg-white/60 px-6 py-10">
+      <section className="rounded-t-[2rem] border-t border-ink/10 bg-white/60 px-6 py-10 shadow-[0_-4px_16px_-4px_rgba(27,26,24,0.07)] sm:rounded-t-[3rem]">
         <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
           {[
             {

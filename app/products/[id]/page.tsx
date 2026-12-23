@@ -67,7 +67,7 @@ async function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
               <span className="text-base text-ink/35 line-through">
                 ₹{p.price.toLocaleString("en-IN")}
               </span>
-              <span className="rounded-full bg-mint px-2.5 py-0.5 text-[11px] font-semibold text-ink">
+              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                 {discountPct}% off
               </span>
             </>
