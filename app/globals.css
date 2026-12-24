@@ -53,3 +53,8 @@ body {
   background-size: 260% 100%;
   animation: btn-wave 4.2s ease-in-out infinite;
 }
+
+
+:root {
+  color-scheme: only light;
+}
