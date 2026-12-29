@@ -114,3 +114,8 @@ proxy.ts          keeps the login session fresh
 - Edit an address and pick the default
 - Refunds and restoring stock when an order is cancelled
 - Real Razorpay keys (needs KYC)
+
+## Planned for later
+
+- Email notifications with Resend (order confirmation, status updates)
+- Shipping with Shiprocket (create shipments, track deliveries)
