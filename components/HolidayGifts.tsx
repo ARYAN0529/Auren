@@ -34,8 +34,8 @@ export default function HolidayGifts() {
   const [active, setActive] = useState("Women");
 
   return (
-    <section className="bg-bg py-10 px-4">
-      <div className="mx-auto max-w-6xl">
+    <section className="bg-bg px-4 py-8 sm:px-8">
+      <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="flex items-end justify-between">
           <div>
@@ -70,7 +70,7 @@ export default function HolidayGifts() {
       </div>
 
       {/* Cards */}
-      <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-auto md:grid md:max-w-6xl md:grid-cols-4 md:overflow-visible md:px-0">
+      <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mx-auto md:grid md:max-w-7xl md:grid-cols-4 md:overflow-visible">
         {data[active].map((p) => (
           <Link
             key={p.id}

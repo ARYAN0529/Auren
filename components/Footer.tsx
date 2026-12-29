@@ -9,9 +9,18 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              className="font-serif text-xl font-semibold tracking-[0.26em] text-white"
+              className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-85"
             >
-              AUREN
+              <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white p-0.5">
+                <img
+                  src="/logo.png"
+                  alt="AUREN crest"
+                  className="h-full w-full scale-125 object-contain"
+                />
+              </span>
+              <span className="font-serif text-xl font-semibold tracking-[0.26em] text-white">
+                AUREN
+              </span>
             </Link>
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/60">
               Modern essentials designed for everyday living. Heavyweight fabrics, clean silhouettes, and honest pricing.

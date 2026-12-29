@@ -4,31 +4,31 @@ import { Dancing_Script } from "next/font/google";
 import { ArrowRight, Sparkles, ShieldCheck, Truck } from "lucide-react";
 import HolidayGifts from "@/components/HolidayGifts";
 
-const cursive = Dancing_Script({ subsets: ["latin"], weight: ["500", "600", "700"] });
+const cursive = Dancing_Script({ subsets: ["latin"], weight: ["600", "700"] });
 
 export default function Home() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-bg px-4 pt-4 pb-6 sm:px-6 md:py-6">
-        <div className="relative z-10 mx-auto max-w-6xl">
+      <section className="relative overflow-hidden bg-bg px-4 pt-4 pb-3 sm:px-8 md:py-5">
+        <div className="relative z-10 mx-auto max-w-7xl">
           {/* Main layout: headline left, images right */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center md:gap-8">
             {/* Left — editorial copy */}
             <div className="flex flex-col items-start">
-              <h1
-                className={`${cursive.className} text-5xl leading-[0.95] tracking-tight text-ink sm:text-6xl lg:text-[4.75rem]`}
-              >
-                Wear<br />
-                What<br />
-                <span className="text-accent">Matters.</span>
+              <h1 className="font-serif text-5xl font-medium leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-[4.75rem]">
+                Everyday
+                <br />
+                <span className={`${cursive.className} text-[#9E2A2B]`}>
+                  essentials.
+                </span>
               </h1>
 
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-muted sm:mt-3 sm:text-base">
                 Timeless essentials designed for everyday living. New season pieces at our best prices.
               </p>
 
-              <div className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              <div className="mt-2.5 flex w-full flex-col gap-2.5 sm:mt-5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
                 <Link
                   href="/products"
                   className="relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-ink px-7 py-3 text-sm font-medium tracking-wide text-white shadow-sm transition-colors duration-200 hover:bg-black sm:w-auto"
@@ -52,18 +52,18 @@ export default function Home() {
                 </Link>
               </div>
 
-              {/* Mini stats */}
-              <div className="mt-6 grid w-full max-w-md grid-cols-3 divide-x divide-ink/10 rounded-2xl border border-ink/10 bg-white/85 py-3 text-center shadow-xs">
+              {/* Mini stats (desktop only) */}
+              <div className="mt-7 hidden w-full max-w-md items-center justify-between gap-6 border-t border-[#EAE5D8] pt-5 md:flex md:justify-start md:gap-10">
                 {[
                   { stat: "10k+", label: "Products" },
                   { stat: "40%", label: "Max off" },
                   { stat: "Free", label: "Returns" },
                 ].map(({ stat, label }) => (
-                  <div key={label} className="px-3">
-                    <p className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                  <div key={label}>
+                    <p className="font-serif text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                       {stat}
                     </p>
-                    <p className="mt-0.5 text-[10px] font-medium uppercase tracking-widest text-muted">
+                    <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
                       {label}
                     </p>
                   </div>
@@ -71,8 +71,8 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right — editorial bento image grid */}
-            <div className="grid grid-cols-2 grid-rows-2 gap-3">
+            {/* Right — editorial bento image grid (first on mobile) */}
+            <div className="order-first grid grid-cols-2 grid-rows-2 gap-3 md:order-last">
               {/* Tall featured card — Women's */}
               <Link
                 href="/products?category=women"
@@ -139,7 +139,7 @@ export default function Home() {
       </section>
 
       {/* ── Marquee strip ── */}
-      <div className="mt-4 overflow-hidden border-y border-ink/10 bg-white/70 py-3.5">
+      <div className="mt-2 overflow-hidden border-y border-ink/10 bg-white/70 py-3">
         <div className="flex animate-marquee gap-12 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.28em] text-ink/50">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="shrink-0">
@@ -153,8 +153,8 @@ export default function Home() {
       <HolidayGifts />
 
       {/* ── Brand Values Strip ── */}
-      <section className="rounded-t-[2rem] border-t border-ink/10 bg-white/60 px-6 py-10 shadow-[0_-4px_16px_-4px_rgba(27,26,24,0.07)] sm:rounded-t-[3rem]">
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+      <section className="rounded-t-[2rem] border-t border-ink/10 bg-white/60 px-4 py-8 shadow-[0_-4px_16px_-4px_rgba(27,26,24,0.07)] sm:rounded-t-[3rem] sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
           {[
             {
               icon: Sparkles,

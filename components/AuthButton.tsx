@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, LogOut, ShoppingBag, Sparkles, User as UserIcon } from "lucide-react";
+import { LogOut, ShoppingBag, Sparkles, User as UserIcon } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 
@@ -60,39 +60,30 @@ export default function AuthButton() {
       <button
         type="button"
         onClick={login}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE5D8] px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#1B1A18] transition-colors hover:border-[#1B1A18]/30 hover:bg-[#FAF5DC]"
+        aria-label="Login"
+        title="Login"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1B1A18] transition-colors hover:bg-bg"
       >
-        <UserIcon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-        <span>Login</span>
+        <UserIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
       </button>
     );
   }
 
   const fullName = (user.user_metadata.full_name as string | undefined) || "Account";
-  const firstName = fullName.split(" ")[0];
-  const initial = firstName.charAt(0).toUpperCase();
+  const initial = fullName.charAt(0).toUpperCase();
 
   return (
     <div ref={menuRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
+        aria-label="Profile menu"
+        title={fullName}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex items-center gap-2 rounded-full border border-[#EAE5D8] bg-[#FAF5DC]/60 py-1 pl-1 pr-2.5 text-xs font-medium text-[#1B1A18] transition-all hover:border-[#1B1A18]/25 hover:bg-[#FAF5DC]"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#1B1A18] transition-colors hover:bg-bg"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-white">
-          {initial}
-        </span>
-        <span className="hidden max-w-[90px] truncate tracking-wide sm:inline">
-          {firstName}
-        </span>
-        <ChevronDown
-          className={`h-3.5 w-3.5 text-ink/55 transition-transform duration-200 ${open ? "rotate-180" : ""
-            }`}
-          strokeWidth={1.75}
-          aria-hidden="true"
-        />
+        <UserIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
       </button>
 
       {open && (

@@ -38,9 +38,16 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="font-serif text-xl font-semibold tracking-[0.26em] text-ink transition-opacity hover:opacity-80 sm:text-2xl"
+            className="flex items-center gap-2 transition-opacity hover:opacity-85"
           >
-            AUREN
+            <img
+              src="/logo.png"
+              alt="AUREN crest"
+              className="h-11 w-11 shrink-0 scale-125 object-contain sm:h-12 sm:w-12"
+            />
+            <span className="font-serif text-xl font-semibold tracking-[0.26em] text-ink sm:text-2xl">
+              AUREN
+            </span>
           </Link>
         </div>
 

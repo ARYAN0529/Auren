@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/lib/cartStore";
 
 export default function CartCount() {
@@ -16,10 +16,14 @@ export default function CartCount() {
   return (
     <Link
       href="/cart"
-      className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:bg-black"
+      aria-label={`Cart (${displayCount})`}
+      title={`Cart (${displayCount})`}
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-bg"
     >
-      <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-      <span>Bag ({displayCount})</span>
+      <ShoppingCart className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+      <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold leading-none text-white">
+        {displayCount}
+      </span>
     </Link>
   );
 }
