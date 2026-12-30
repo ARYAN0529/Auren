@@ -16,6 +16,7 @@ type CartState = {
   addItem: (item: Omit<CartItem, "qty">) => void;
   removeItem: (productId: string, size: string) => void;
   updateQty: (productId: string, size: string, qty: number) => void;
+  updateSize: (productId: string, oldSize: string, newSize: string) => void;
   clear: () => void;
 };
 
@@ -56,6 +57,39 @@ export const useCart = create<CartState>()(
             )
             .filter((i) => i.qty > 0),
         })),
+
+      // change size; if target size already exists for this product, merge quantities
+      updateSize: (productId, oldSize, newSize) =>
+        set((state) => {
+          if (oldSize === newSize) return state;
+          const current = state.items.find(
+            (i) => i.productId === productId && i.size === oldSize
+          );
+          if (!current) return state;
+
+          const target = state.items.find(
+            (i) => i.productId === productId && i.size === newSize
+          );
+          if (target) {
+            return {
+              items: state.items
+                .map((i) =>
+                  i.productId === productId && i.size === newSize
+                    ? { ...i, qty: i.qty + current.qty }
+                    : i
+                )
+                .filter((i) => !(i.productId === productId && i.size === oldSize)),
+            };
+          }
+
+          return {
+            items: state.items.map((i) =>
+              i.productId === productId && i.size === oldSize
+                ? { ...i, size: newSize }
+                : i
+            ),
+          };
+        }),
 
       clear: () => set({ items: [] }),
     }),
